@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import '../css/style.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://devspace.academy'),
   title: 'DevSpace | From Learning to Earning',
   description:
     'DevSpace مساحة مصرية لتعليم التكنولوجيا بالتطبيق والمشاريع والتطور المهني.',
