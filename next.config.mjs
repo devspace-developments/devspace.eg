@@ -9,8 +9,13 @@ const nextConfig = {
   ...(!pagesExport ? { async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
-      { source: '/cybersecurity.html', destination: '/ar/cybersecurity', permanent: true },
-      { source: '/artificial-intelligence.html', destination: '/ar/artificial-intelligence', permanent: true },
+      { source: '/cybersecurity.html', destination: '/programs/cybersecurity', permanent: true },
+      { source: '/artificial-intelligence.html', destination: '/programs/artificial-intelligence', permanent: true },
+      { source: '/ar', destination: '/', permanent: true },
+      { source: '/ar/cybersecurity', destination: '/programs/cybersecurity', permanent: true },
+      { source: '/ar/artificial-intelligence', destination: '/programs/artificial-intelligence', permanent: true },
+      { source: '/en/cybersecurity', destination: '/en/programs/cybersecurity', permanent: true },
+      { source: '/en/artificial-intelligence', destination: '/en/programs/artificial-intelligence', permanent: true },
     ]
   },
   async headers() {
