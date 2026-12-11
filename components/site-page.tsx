@@ -1,16 +1,15 @@
 'use client'
 
 import { useEffect } from 'react'
-import { initializeSite } from '@/js/main.js'
+import { initializeSite, renderSite } from '@/js/main.js'
 
-export function SitePage({ page }: { page: 'home' | 'cyber' | 'ai' }) {
-  useEffect(() => initializeSite(page), [page])
+export function SitePage({ page, language = 'ar' }: { page: 'home' | 'cyber' | 'ai'; language?: 'ar' | 'en' }) {
+  useEffect(() => initializeSite(page, language), [page, language])
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <div id="app" />
-      <noscript>Please enable JavaScript to view the bilingual DevSpace website.</noscript>
+      <a className="skip" href="#main">{language === 'ar' ? 'تخطي إلى المحتوى' : 'Skip to content'}</a>
+      <div id="app" dangerouslySetInnerHTML={{ __html: renderSite(page, language) }} />
     </>
   )
 }
